@@ -1,0 +1,54 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Pengguna_model extends CI_Model {
+
+	public function __construct()
+	{
+		parent::__construct();
+		$this->load->database();
+	}
+
+	public function login($username, $password)
+	{
+		$this->db->where('username', $username);
+		$this->db->where('password', $password);
+		$this->db->where('status', 'aktif');
+		$query = $this->db->get('pengguna');
+		
+		if ($query->num_rows() == 1) {
+			return $query->row();
+		}
+		return false;
+	}
+
+	public function get_all()
+	{
+		$query = $this->db->get('pengguna');
+		return $query->result();
+	}
+
+	public function get_by_id($id)
+	{
+		$this->db->where('id', $id);
+		$query = $this->db->get('pengguna');
+		return $query->row();
+	}
+
+	public function insert($data)
+	{
+		return $this->db->insert('pengguna', $data);
+	}
+
+	public function update($id, $data)
+	{
+		$this->db->where('id', $id);
+		return $this->db->update('pengguna', $data);
+	}
+
+	public function delete($id)
+	{
+		$this->db->where('id', $id);
+		return $this->db->delete('pengguna');
+	}
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.3 DFD Level 2 - Proses Pendaftaran Antrian (1.0)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 900px;
+            height: 500px;
+        }
+        /* External Entity */
+        .external-entity {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            border: 3px solid #2980b9;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+        /* Process */
+        .process {
+            position: absolute;
+            width: 150px;
+            height: 80px;
+            border: 3px solid #8e44ad;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-radius: 50%;
+        }
+        /* Data Store */
+        .data-store {
+            position: absolute;
+            width: 100px;
+            height: 60px;
+            border: 3px solid #27ae60;
+            background: #2ecc71;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-left: none;
+            padding-left: 5px;
+        }
+        .data-store::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: #27ae60;
+            border-radius: 4px;
+        }
+        /* Flow line */
+        .flow-line {
+            position: absolute;
+            background: #34495e;
+        }
+        .flow-line-h { height: 2px; }
+        .flow-line-v { width: 2px; }
+        /* Arrow head */
+        .arrow-head {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .arrow-right { border-left: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-left { border-right: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-up { border-bottom: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        .arrow-down { border-top: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        /* Flow label */
+        .flow-label {
+            position: absolute;
+            font-size: 9px;
+            color: #2c3e50;
+            background: rgba(255,255,255,0.95);
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #bdc3c7;
+        }
+        /* Error box */
+        .error-box {
+            position: absolute;
+            width: 100px;
+            height: 40px;
+            border: 2px solid #e74c3c;
+            background: #fadbd8;
+            color: #c0392b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 9px;
+            border-radius: 5px;
+        }
+        /* Positions */
+        .pemohon { left: 30px; top: 200px; }
+        .proses1 { left: 200px; top: 180px; }
+        .proses2 { left: 400px; top: 180px; }
+        .proses3 { left: 600px; top: 180px; }
+        .data { left: 600px; top: 350px; }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.3 DFD Level 2 - Proses Pendaftaran Antrian (1.0)</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- External Entity -->
+        <div class="external-entity pemohon">PEMOHON</div>
+        
+        <!-- Processes -->
+        <div class="process proses1">1.1<br>VALIDASI<br>INPUT DATA</div>
+        <div class="process proses2">1.2<br>CEK<br>DUPLIKASI NIK</div>
+        <div class="process proses3">1.3<br>SIMPAN<br>DATA SEMENTARA</div>
+        
+        <!-- Data Store -->
+        <div class="data-store data">D1<br>DATABASE<br>ANTRIAN</div>
+        
+        <!-- Error Boxes -->
+        <div class="error-box" style="left: 220px; top: 300px;">Tampilkan Error Validasi</div>
+        <div class="error-box" style="left: 420px; top: 300px;">Tampilkan Peringatan Duplikat</div>
+        
+        <!-- Flow Lines -->
+        <!-- Pemohon to 1.1 -->
+        <div class="flow-line flow-line-h" style="left: 150px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 155px; top: 205px;">Data Pemohon</div>
+        
+        <!-- 1.1 to 1.2 -->
+        <div class="flow-line flow-line-h" style="left: 350px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 355px; top: 205px;">Data Valid</div>
+        
+        <!-- 1.2 to 1.3 -->
+        <div class="flow-line flow-line-h" style="left: 550px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 555px; top: 205px;">NIK OK</div>
+        
+        <!-- 1.3 to Data Store -->
+        <div class="flow-line flow-line-v" style="left: 675px; top: 260px; height: 90px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 685px; top: 290px;">Insert Data</div>
+        
+        <!-- Error paths -->
+        <div class="flow-line flow-line-v" style="left: 275px; top: 260px; height: 40px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-line flow-line-h" style="left: 140px; top: 320px; width: 80px;">
+            <div class="arrow-head arrow-left" style="left: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-line flow-line-v" style="left: 140px; top: 260px; height: 60px;">
+            <div class="arrow-head arrow-up" style="top: -8px; left: -4px;"></div>
+        </div>
+        
+        <div class="flow-line flow-line-v" style="left: 475px; top: 260px; height: 40px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+    </div>
+</body>
+</html>

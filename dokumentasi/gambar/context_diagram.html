@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.1 Context Diagram - Sistem Antrian Digital SKCK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 900px;
+            height: 600px;
+        }
+        /* External Entity - Rectangle */
+        .external-entity {
+            position: absolute;
+            width: 140px;
+            height: 80px;
+            border: 3px solid #2980b9;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* Process - Circle/Ellipse */
+        .process {
+            position: absolute;
+            width: 200px;
+            height: 120px;
+            border: 3px solid #8e44ad;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 50%;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        /* Data Store - Cylinder */
+        .data-store {
+            position: absolute;
+            width: 100px;
+            height: 80px;
+            border: 3px solid #27ae60;
+            background: #2ecc71;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 50px 50px 10px 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* Display */
+        .display {
+            position: absolute;
+            width: 120px;
+            height: 70px;
+            border: 3px solid #e74c3c;
+            background: #c0392b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* Positioning */
+        .pemohon { left: 20px; top: 250px; }
+        .petugas { right: 20px; top: 250px; }
+        .database { left: 400px; bottom: 30px; }
+        .display-tv { left: 400px; top: 30px; }
+        /* Arrows */
+        .arrow {
+            position: absolute;
+            background: #34495e;
+        }
+        .arrow-h {
+            height: 2px;
+        }
+        .arrow-v {
+            width: 2px;
+        }
+        .arrow-label {
+            position: absolute;
+            font-size: 10px;
+            color: #2c3e50;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        /* Arrow heads */
+        .arrow-head {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        .arrow-right {
+            border-width: 6px 0 6px 10px;
+            border-color: transparent transparent transparent #34495e;
+        }
+        .arrow-left {
+            border-width: 6px 10px 6px 0;
+            border-color: transparent #34495e transparent transparent;
+        }
+        .arrow-up {
+            border-width: 0 6px 10px 6px;
+            border-color: transparent transparent #34495e transparent;
+        }
+        .arrow-down {
+            border-width: 10px 6px 0 6px;
+            border-color: #34495e transparent transparent transparent;
+        }
+        /* Flow data labels */
+        .flow-label {
+            position: absolute;
+            font-size: 9px;
+            color: #7f8c8d;
+            background: #ecf0f1;
+            padding: 3px 8px;
+            border-radius: 10px;
+            border: 1px solid #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.1 Context Diagram Sistem Antrian Digital SKCK</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- External Entities -->
+        <div class="external-entity pemohon">
+            PEMOHON SKCK<br>(Masyarakat)
+        </div>
+        <div class="external-entity petugas">
+            PETUGAS<br>(Polisi/Petugas)
+        </div>
+        
+        <!-- Data Store -->
+        <div class="data-store database">
+            DATABASE<br>MySQL
+        </div>
+        
+        <!-- Display -->
+        <div class="display display-tv">
+            DISPLAY TV<br>(Monitor)
+        </div>
+        
+        <!-- Central Process -->
+        <div class="process">
+            SISTEM ANTRIAN<br>DIGITAL SKCK
+        </div>
+        
+        <!-- Arrows and Labels -->
+        <!-- Pemohon to Process -->
+        <div style="position: absolute; left: 160px; top: 285px; width: 180px; height: 2px; background: #34495e;">
+            <div class="arrow-head arrow-right" style="right: -10px; top: -5px;"></div>
+        </div>
+        <div class="flow-label" style="left: 200px; top: 270px;">1. Data Pemohon</div>
+        
+        <!-- Process to Pemohon -->
+        <div style="position: absolute; left: 160px; top: 295px; width: 180px; height: 2px; background: #34495e;">
+            <div class="arrow-head arrow-left" style="left: -10px; top: -5px;"></div>
+        </div>
+        <div class="flow-label" style="left: 200px; top: 300px;">2. Nomor Antrian</div>
+        
+        <!-- Petugas to Process -->
+        <div style="position: absolute; right: 160px; top: 285px; width: 140px; height: 2px; background: #34495e;">
+            <div class="arrow-head arrow-left" style="left: -10px; top: -5px;"></div>
+        </div>
+        <div class="flow-label" style="right: 180px; top: 270px;">3. Login/Panggil</div>
+        
+        <!-- Process to Petugas -->
+        <div style="position: absolute; right: 160px; top: 295px; width: 140px; height: 2px; background: #34495e;">
+            <div class="arrow-head arrow-right" style="right: -10px; top: -5px;"></div>
+        </div>
+        <div class="flow-label" style="right: 180px; top: 300px;">4. Status Update</div>
+        
+        <!-- Process to Database -->
+        <div style="position: absolute; left: 450px; bottom: 110px; width: 2px; height: 60px; background: #34495e;">
+            <div class="arrow-head arrow-down" style="bottom: -10px; left: -5px;"></div>
+        </div>
+        <div class="flow-label" style="left: 460px; bottom: 120px;">5. Simpan Data</div>
+        
+        <!-- Database to Process -->
+        <div style="position: absolute; left: 440px; bottom: 110px; width: 2px; height: 60px; background: #34495e;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -5px;"></div>
+        </div>
+        <div class="flow-label" style="left: 350px; bottom: 120px;">6. Ambil Data</div>
+        
+        <!-- Process to Display -->
+        <div style="position: absolute; left: 450px; top: 150px; width: 2px; height: 70px; background: #34495e;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -5px;"></div>
+        </div>
+        <div class="flow-label" style="left: 460px; top: 160px;">7. Update Display</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.5 Entity Relationship Diagram (ERD) Sistem Antrian Digital SKCK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 1000px;
+            height: 650px;
+        }
+        /* Entity Box */
+        .entity {
+            position: absolute;
+            width: 200px;
+            background: white;
+            border: 3px solid #2980b9;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .entity-header {
+            background: #2980b9;
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .entity-body {
+            padding: 8px;
+            font-size: 11px;
+        }
+        .field {
+            padding: 2px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .field:last-child {
+            border-bottom: none;
+        }
+        .pk { color: #e74c3c; font-weight: bold; }
+        .fk { color: #27ae60; font-weight: bold; }
+        .normal { color: #34495e; }
+        /* Relation Line */
+        .relation-line {
+            position: absolute;
+            background: #34495e;
+        }
+        .relation-h { height: 2px; }
+        .relation-v { width: 2px; }
+        /* Cardinality */
+        .cardinality {
+            position: absolute;
+            font-size: 12px;
+            font-weight: bold;
+            color: #e74c3c;
+            background: white;
+            padding: 0 4px;
+        }
+        /* Relation label */
+        .relation-label {
+            position: absolute;
+            font-size: 10px;
+            color: #7f8c8d;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        /* Entity Positions */
+        .pengguna { left: 50px; top: 100px; }
+        .antrian { left: 400px; top: 250px; }
+        .pengaturan { left: 50px; top: 400px; }
+        .riwayat { left: 750px; top: 100px; }
+        
+        /* Crow's Foot Notation */
+        .crows-foot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+        }
+        .foot-many {
+            background: linear-gradient(45deg, transparent 40%, #34495e 40%, #34495e 45%, transparent 45%),
+                        linear-gradient(-45deg, transparent 40%, #34495e 40%, #34495e 45%, transparent 45%);
+        }
+        .foot-one {
+            border-top: 2px solid #34495e;
+            border-bottom: 2px solid #34495e;
+            height: 8px;
+            top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.5 Entity Relationship Diagram (ERD) Sistem Antrian Digital SKCK</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- Entity: PENGATURAN -->
+        <div class="entity pengaturan">
+            <div class="entity-header">PENGATURAN</div>
+            <div class="entity-body">
+                <div class="field pk">PK id: INT UNSIGNED AI</div>
+                <div class="field normal">nama_instansi: VARCHAR(100)</div>
+                <div class="field normal">alamat_instansi: TEXT</div>
+                <div class="field normal">jumlah_loket: INT(2)</div>
+                <div class="field normal">jam_buka: TIME</div>
+                <div class="field normal">jam_tutup: TIME</div>
+                <div class="field normal">prefix_antrian: VARCHAR(5)</div>
+                <div class="field normal">updated_at: TIMESTAMP</div>
+            </div>
+        </div>
+        
+        <!-- Entity: PENGGUNA -->
+        <div class="entity pengguna">
+            <div class="entity-header">PENGGUNA</div>
+            <div class="entity-body">
+                <div class="field pk">PK id: INT UNSIGNED AI</div>
+                <div class="field normal">username: VARCHAR(50) UQ</div>
+                <div class="field normal">password: VARCHAR(255)</div>
+                <div class="field normal">nama_lengkap: VARCHAR(100)</div>
+                <div class="field normal">level: ENUM</div>
+                <div class="field normal">loket: INT(2)</div>
+                <div class="field normal">status: ENUM</div>
+                <div class="field normal">created_at: TIMESTAMP</div>
+                <div class="field normal">updated_at: TIMESTAMP</div>
+            </div>
+        </div>
+        
+        <!-- Entity: ANTRIAN -->
+        <div class="entity antrian">
+            <div class="entity-header">ANTRIAN</div>
+            <div class="entity-body">
+                <div class="field pk">PK id: INT UNSIGNED AI</div>
+                <div class="field normal">no_antrian: VARCHAR(10)</div>
+                <div class="field normal">nik: VARCHAR(16)</div>
+                <div class="field normal">nama: VARCHAR(100)</div>
+                <div class="field normal">alamat: TEXT</div>
+                <div class="field normal">telepon: VARCHAR(15)</div>
+                <div class="field normal">keperluan: ENUM</div>
+                <div class="field normal">status: ENUM</div>
+                <div class="field normal">loket: INT(2)</div>
+                <div class="field normal">tanggal: DATE</div>
+                <div class="field normal">waktu_daftar: TIMESTAMP</div>
+                <div class="field normal">waktu_panggil: DATETIME</div>
+                <div class="field normal">waktu_selesai: DATETIME</div>
+                <div class="field fk">FK petugas_id: INT</div>
+            </div>
+        </div>
+        
+        <!-- Entity: RIWAYAT_PANGGILAN -->
+        <div class="entity riwayat">
+            <div class="entity-header">RIWAYAT_PANGGILAN</div>
+            <div class="entity-body">
+                <div class="field pk">PK id: INT UNSIGNED AI</div>
+                <div class="field fk">FK antrian_id: INT</div>
+                <div class="field normal">no_antrian: VARCHAR(10)</div>
+                <div class="field normal">loket: INT(2)</div>
+                <div class="field fk">FK petugas_id: INT</div>
+                <div class="field normal">waktu_panggil: TIMESTAMP</div>
+            </div>
+        </div>
+        
+        <!-- Relationship Lines -->
+        <!-- PENGGUNA to ANTRIAN -->
+        <div class="relation-line relation-h" style="left: 250px; top: 170px; width: 150px;"></div>
+        <div class="cardinality" style="left: 260px; top: 160px;">1</div>
+        <div class="cardinality" style="left: 380px; top: 160px;">M</div>
+        <div class="relation-label" style="left: 280px; top: 175px;">petugas_id</div>
+        
+        <!-- ANTRIAN to RIWAYAT_PANGGILAN -->
+        <div class="relation-line relation-h" style="left: 600px; top: 320px; width: 150px;"></div>
+        <div class="cardinality" style="left: 610px; top: 310px;">1</div>
+        <div class="cardinality" style="left: 730px; top: 310px;">M</div>
+        <div class="relation-label" style="left: 650px; top: 325px;">antrian_id</div>
+        
+        <!-- PENGGUNA to RIWAYAT_PANGGILAN (vertical then horizontal) -->
+        <div class="relation-line relation-v" style="left: 150px; top: 230px; height: 200px;"></div>
+        <div class="relation-line relation-h" style="left: 150px; top: 125px; width: 600px;"></div>
+        <div class="relation-line relation-v" style="left: 750px; top: 125px; height: 30px;"></div>
+        <div class="cardinality" style="left: 140px; top: 300px;">1</div>
+        <div class="cardinality" style="left: 740px; top: 115px;">M</div>
+        <div class="relation-label" style="left: 400px; top: 105px;">petugas_id</div>
+    </div>
+</body>
+</html>

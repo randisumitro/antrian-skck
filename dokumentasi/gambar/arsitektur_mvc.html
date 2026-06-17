@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.7 Arsitektur MVC (Model-View-Controller) CodeIgniter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 900px;
+            height: 600px;
+        }
+        /* MVC Box */
+        .mvc-box {
+            position: absolute;
+            width: 160px;
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .mvc-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .mvc-desc {
+            font-size: 11px;
+            text-align: center;
+            padding: 0 10px;
+            opacity: 0.9;
+        }
+        /* Colors */
+        .controller {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            left: 370px;
+            top: 50px;
+        }
+        .model {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            left: 150px;
+            top: 250px;
+        }
+        .view {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            left: 590px;
+            top: 250px;
+        }
+        .database {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            left: 150px;
+            top: 450px;
+        }
+        .browser {
+            background: linear-gradient(135deg, #f39c12, #d68910);
+            left: 590px;
+            top: 450px;
+        }
+        /* User Request Box */
+        .user-box {
+            position: absolute;
+            left: 370px;
+            top: 420px;
+            width: 160px;
+            height: 60px;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        /* Arrow Lines */
+        .arrow-line {
+            position: absolute;
+            background: #34495e;
+        }
+        .arrow-h { height: 3px; }
+        .arrow-v { width: 3px; }
+        /* Arrow Heads */
+        .arrow-head {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .arrow-right { 
+            border-left: 10px solid #34495e; 
+            border-top: 6px solid transparent; 
+            border-bottom: 6px solid transparent; 
+        }
+        .arrow-left { 
+            border-right: 10px solid #34495e; 
+            border-top: 6px solid transparent; 
+            border-bottom: 6px solid transparent; 
+        }
+        .arrow-down { 
+            border-top: 10px solid #34495e; 
+            border-left: 6px solid transparent; 
+            border-right: 6px solid transparent; 
+        }
+        .arrow-up { 
+            border-bottom: 10px solid #34495e; 
+            border-left: 6px solid transparent; 
+            border-right: 6px solid transparent; 
+        }
+        /* Arrow Labels */
+        .arrow-label {
+            position: absolute;
+            font-size: 10px;
+            color: #34495e;
+            background: rgba(255,255,255,0.95);
+            padding: 3px 8px;
+            border-radius: 10px;
+            border: 1px solid #bdc3c7;
+            font-weight: 500;
+        }
+        /* Legend */
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 11px;
+            color: #7f8c8d;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #495057;
+        }
+        .legend-item {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.7 Arsitektur MVC (Model-View-Controller) CodeIgniter</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- MVC Components -->
+        <div class="mvc-box controller">
+            <div class="mvc-title">CONTROLLER</div>
+            <div class="mvc-desc">Logic &<br>Routing</div>
+        </div>
+        
+        <div class="mvc-box model">
+            <div class="mvc-title">MODEL</div>
+            <div class="mvc-desc">Data<br>Logic</div>
+        </div>
+        
+        <div class="mvc-box view">
+            <div class="mvc-title">VIEW</div>
+            <div class="mvc-desc">UI<br>Presentation</div>
+        </div>
+        
+        <div class="mvc-box database">
+            <div class="mvc-title">DATABASE</div>
+            <div class="mvc-desc">MySQL</div>
+        </div>
+        
+        <div class="mvc-box browser">
+            <div class="mvc-title">BROWSER</div>
+            <div class="mvc-desc">Output</div>
+        </div>
+        
+        <!-- User Request -->
+        <div class="user-box">User Request<br>(HTTP)</div>
+        
+        <!-- Arrows -->
+        <!-- User to Controller -->
+        <div class="arrow-line arrow-v" style="left: 450px; top: 170px; height: 50px;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 460px; top: 180px;">Request</div>
+        
+        <!-- Controller to Model -->
+        <div class="arrow-line arrow-h" style="left: 310px; top: 110px; width: 60px;">
+            <div class="arrow-head arrow-left" style="left: -10px; top: -4px;"></div>
+        </div>
+        <div class="arrow-line arrow-v" style="left: 230px; top: 110px; height: 140px;">
+            <div class="arrow-head arrow-down" style="bottom: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 240px; top: 140px;">Get Data</div>
+        
+        <!-- Model to Database -->
+        <div class="arrow-line arrow-v" style="left: 230px; top: 370px; height: 80px;">
+            <div class="arrow-head arrow-down" style="bottom: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 240px; top: 400px;">SQL Query</div>
+        
+        <!-- Database to Model -->
+        <div class="arrow-line arrow-v" style="left: 240px; top: 370px; height: 80px;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 250px; top: 400px;">Result</div>
+        
+        <!-- Model to Controller -->
+        <div class="arrow-line arrow-v" style="left: 250px; top: 170px; height: 80px;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-line arrow-h" style="left: 250px; top: 170px; width: 120px;">
+            <div class="arrow-head arrow-right" style="right: -10px; top: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 280px; top: 155px;">Data Object</div>
+        
+        <!-- Controller to View -->
+        <div class="arrow-line arrow-h" style="left: 530px; top: 110px; width: 60px;">
+            <div class="arrow-head arrow-right" style="right: -10px; top: -4px;"></div>
+        </div>
+        <div class="arrow-line arrow-v" style="left: 670px; top: 110px; height: 140px;">
+            <div class="arrow-head arrow-down" style="bottom: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 580px; top: 95px;">Load View + Data</div>
+        
+        <!-- View to Browser -->
+        <div class="arrow-line arrow-v" style="left: 670px; top: 370px; height: 80px;">
+            <div class="arrow-head arrow-down" style="bottom: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 620px; top: 400px;">Render HTML</div>
+        
+        <!-- View to Controller (implicit return) -->
+        <div class="arrow-line arrow-v" style="left: 700px; top: 170px; height: 80px;">
+            <div class="arrow-head arrow-up" style="top: -10px; left: -4px;"></div>
+        </div>
+        <div class="arrow-line arrow-h" style="left: 530px; top: 170px; width: 170px;">
+            <div class="arrow-head arrow-left" style="left: -10px; top: -4px;"></div>
+        </div>
+        <div class="arrow-label" style="left: 600px; top: 185px;">View Output</div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">Alur MVC:</div>
+            <div class="legend-item">1. User → Controller (Request)</div>
+            <div class="legend-item">2. Controller → Model (Query)</div>
+            <div class="legend-item">3. Model → Database (SQL)</div>
+            <div class="legend-item">4. Model → Controller (Data)</div>
+            <div class="legend-item">5. Controller → View (Render)</div>
+            <div class="legend-item">6. View → Browser (HTML)</div>
+        </div>
+    </div>
+</body>
+</html>

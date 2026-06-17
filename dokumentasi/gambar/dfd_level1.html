@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.2 DFD Level 1 - Sistem Antrian Digital SKCK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 1000px;
+            height: 700px;
+        }
+        /* External Entity - Rectangle */
+        .external-entity {
+            position: absolute;
+            width: 130px;
+            height: 70px;
+            border: 3px solid #2980b9;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 5px;
+        }
+        /* Process - Circle */
+        .process {
+            position: absolute;
+            width: 130px;
+            height: 90px;
+            border: 3px solid #8e44ad;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-radius: 50%;
+        }
+        /* Data Store - Open Rectangle */
+        .data-store {
+            position: absolute;
+            width: 110px;
+            height: 70px;
+            border: 3px solid #27ae60;
+            background: #2ecc71;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-left: none;
+            padding-left: 5px;
+        }
+        .data-store::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: #27ae60;
+            border-radius: 4px;
+        }
+        /* Flow line */
+        .flow-line {
+            position: absolute;
+            background: #34495e;
+        }
+        .flow-line-h {
+            height: 2px;
+        }
+        .flow-line-v {
+            width: 2px;
+        }
+        /* Arrow head */
+        .arrow-head {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .arrow-right { border-left: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-left { border-right: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-up { border-bottom: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        .arrow-down { border-top: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        
+        /* Flow label */
+        .flow-label {
+            position: absolute;
+            font-size: 9px;
+            color: #2c3e50;
+            background: rgba(255,255,255,0.95);
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #bdc3c7;
+        }
+        /* Positions */
+        .pemohon { left: 30px; top: 100px; }
+        .petugas { right: 30px; top: 300px; }
+        .proses1 { left: 220px; top: 80px; }
+        .proses2 { left: 420px; top: 80px; }
+        .proses3 { left: 620px; top: 280px; }
+        .proses4 { left: 420px; top: 480px; }
+        .proses5 { left: 220px; top: 550px; }
+        .data1 { left: 620px; top: 100px; }
+        .data2 { left: 620px; top: 450px; }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.2 DFD Level 1 Sistem Antrian Digital SKCK</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- External Entities -->
+        <div class="external-entity pemohon">PEMOHON<br>SKCK</div>
+        <div class="external-entity petugas" style="top: 100px;">PETUGAS</div>
+        
+        <!-- Processes -->
+        <div class="process proses1">1.0<br>PENDAFTARAN<br>ANTRIAN</div>
+        <div class="process proses2">2.0<br>PENOMORAN<br>ANTRIAN</div>
+        <div class="process proses3">3.0<br>PEMANGGILAN<br>ANTRIAN</div>
+        <div class="process proses4">4.0<br>DISPLAY<br>INFORMASI</div>
+        <div class="process proses5">5.0<br>LAPORAN<br>STATISTIK</div>
+        
+        <!-- Data Stores -->
+        <div class="data-store data1">D1<br>DATABASE<br>ANTRIAN</div>
+        <div class="data-store data2">D1<br>DATABASE<br>ANTRIAN</div>
+        
+        <!-- Flow Lines -->
+        <!-- Pemohon to 1.0 -->
+        <div class="flow-line flow-line-h" style="left: 160px; top: 125px; width: 60px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 165px; top: 110px;">1. Data Pemohon</div>
+        
+        <!-- 1.0 to 2.0 -->
+        <div class="flow-line flow-line-h" style="left: 350px; top: 125px; width: 70px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 355px; top: 110px;">Data Valid</div>
+        
+        <!-- 2.0 to D1 (top) -->
+        <div class="flow-line flow-line-h" style="left: 550px; top: 125px; width: 70px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 555px; top: 110px;">Simpan Data</div>
+        
+        <!-- Petugas to 3.0 -->
+        <div class="flow-line flow-line-h" style="left: 550px; top: 325px; width: 70px;">
+            <div class="arrow-head arrow-left" style="left: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 555px; top: 310px;">8. Perintah Panggil</div>
+        
+        <!-- D1 (top) to 3.0 -->
+        <div class="flow-line flow-line-v" style="left: 675px; top: 170px; height: 110px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 685px; top: 210px;">6. Data Antrian</div>
+        
+        <!-- 3.0 to D1 (bottom) -->
+        <div class="flow-line flow-line-v" style="left: 665px; top: 370px; height: 80px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 575px; top: 400px;">9. Status Update</div>
+        
+        <!-- 2.0 to 4.0 -->
+        <div class="flow-line flow-line-v" style="left: 485px; top: 170px; height: 310px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 495px; top: 300px;">4. Info Display</div>
+        
+        <!-- Petugas to 5.0 -->
+        <div class="flow-line flow-line-v" style="right: 95px; top: 170px; height: 390px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-line flow-line-h" style="right: 160px; top: 590px; width: 130px;">
+            <div class="arrow-head arrow-left" style="left: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="right: 200px; top: 575px;">11. Laporan</div>
+        
+        <!-- D1 (bottom) to 5.0 -->
+        <div class="flow-line flow-line-h" style="left: 350px; top: 590px; width: 260px;">
+            <div class="arrow-head arrow-left" style="left: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 400px; top: 575px;">10. Data Laporan</div>
+    </div>
+</body>
+</html>

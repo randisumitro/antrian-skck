@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gambar 4.4 DFD Level 2 - Proses Pemanggilan Antrian (3.0)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            width: 900px;
+            height: 500px;
+        }
+        /* External Entity */
+        .external-entity {
+            position: absolute;
+            width: 100px;
+            height: 50px;
+            border: 3px solid #2980b9;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 5px;
+        }
+        /* Process */
+        .process {
+            position: absolute;
+            width: 150px;
+            height: 80px;
+            border: 3px solid #8e44ad;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-radius: 50%;
+        }
+        /* Data Store */
+        .data-store {
+            position: absolute;
+            width: 100px;
+            height: 60px;
+            border: 3px solid #27ae60;
+            background: #2ecc71;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-left: none;
+            padding-left: 5px;
+        }
+        .data-store::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: #27ae60;
+            border-radius: 4px;
+        }
+        /* Flow line */
+        .flow-line {
+            position: absolute;
+            background: #34495e;
+        }
+        .flow-line-h { height: 2px; }
+        .flow-line-v { width: 2px; }
+        /* Arrow head */
+        .arrow-head {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        .arrow-right { border-left: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-left { border-right: 8px solid #34495e; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+        .arrow-up { border-bottom: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        .arrow-down { border-top: 8px solid #34495e; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+        /* Flow label */
+        .flow-label {
+            position: absolute;
+            font-size: 9px;
+            color: #2c3e50;
+            background: rgba(255,255,255,0.95);
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #bdc3c7;
+        }
+        /* Error box */
+        .error-box {
+            position: absolute;
+            width: 90px;
+            height: 35px;
+            border: 2px solid #e74c3c;
+            background: #fadbd8;
+            color: #c0392b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 9px;
+            border-radius: 5px;
+        }
+        /* Output box */
+        .output-box {
+            position: absolute;
+            width: 100px;
+            height: 50px;
+            border: 3px solid #e74c3c;
+            background: #c0392b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            border-radius: 10px;
+        }
+        /* Positions */
+        .petugas { left: 30px; top: 200px; }
+        .proses1 { left: 180px; top: 180px; }
+        .proses2 { left: 380px; top: 180px; }
+        .proses3 { left: 580px; top: 180px; }
+        .data { left: 380px; top: 350px; }
+        .display { right: 30px; top: 180px; }
+    </style>
+</head>
+<body>
+    <div class="title">Gambar 4.4 DFD Level 2 - Proses Pemanggilan Antrian (3.0)</div>
+    <div class="subtitle">Sumber: Hasil Penelitian (2024)</div>
+    
+    <div class="diagram-container">
+        <!-- External Entity -->
+        <div class="external-entity petugas">PETUGAS</div>
+        
+        <!-- Processes -->
+        <div class="process proses1">3.1<br>VALIDASI<br>HAK AKSES</div>
+        <div class="process proses2">3.2<br>UPDATE<br>STATUS ANTRIAN</div>
+        <div class="process proses3">3.3<br>TRIGGER<br>NOTIFIKASI</div>
+        
+        <!-- Data Store -->
+        <div class="data-store data">D1<br>DATABASE<br>ANTRIAN</div>
+        
+        <!-- Output -->
+        <div class="output-box display">DISPLAY TV<br>+ SPEAKER</div>
+        
+        <!-- Error Box -->
+        <div class="error-box" style="left: 200px; top: 320px;">Redirect Login</div>
+        
+        <!-- Flow Lines -->
+        <!-- Petugas to 3.1 -->
+        <div class="flow-line flow-line-h" style="left: 130px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 135px; top: 205px;">Login + Panggil</div>
+        
+        <!-- 3.1 to 3.2 -->
+        <div class="flow-line flow-line-h" style="left: 330px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 335px; top: 205px;">Akses Valid</div>
+        
+        <!-- 3.2 to 3.3 -->
+        <div class="flow-line flow-line-h" style="left: 530px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 535px; top: 205px;">Status Update</div>
+        
+        <!-- 3.3 to Display -->
+        <div class="flow-line flow-line-h" style="left: 730px; top: 220px; width: 50px;">
+            <div class="arrow-head arrow-right" style="right: -8px; top: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 735px; top: 205px;">Display + Suara</div>
+        
+        <!-- 3.2 to Data Store -->
+        <div class="flow-line flow-line-v" style="left: 455px; top: 260px; height: 90px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 465px; top: 290px;">Update Record</div>
+        
+        <!-- Data Store to 3.2 -->
+        <div class="flow-line flow-line-v" style="left: 445px; top: 260px; height: 90px;">
+            <div class="arrow-head arrow-up" style="top: -8px; left: -4px;"></div>
+        </div>
+        <div class="flow-label" style="left: 350px; top: 290px;">Read Data</div>
+        
+        <!-- Error path -->
+        <div class="flow-line flow-line-v" style="left: 255px; top: 260px; height: 60px;">
+            <div class="arrow-head arrow-down" style="bottom: -8px; left: -4px;"></div>
+        </div>
+    </div>
+</body>
+</html>
